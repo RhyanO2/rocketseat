@@ -2,9 +2,9 @@ import fastify from 'fastify'
 import {fastifySwagger} from '@fastify/swagger'
 import scalarAPIReference from '@scalar/fastify-api-reference'
 import {validatorCompiler,serializerCompiler,type ZodTypeProvider, jsonSchemaTransform} from 'fastify-type-provider-zod'
-import { createCourseRoute } from './src/routes/createCourse.ts'
-import { getCourseByIDRoute } from './src/routes/getCoursesById.ts'
-import { getCoursesRoutes } from './src/routes/getCourses.ts'
+import { createCourseRoute } from './routes/createCourse.ts'
+import { getCourseByIDRoute } from './routes/getCoursesById.ts'
+import { getCoursesRoutes } from './routes/getCourses.ts'
 
 const server= fastify(
   {logger: {transport: {
@@ -96,11 +96,4 @@ server.register(getCoursesRoutes)
 //   return reply.status(201).send({courseiD: result[0].id})
 // })
 
-
-
-
-server.listen({ port: 3000 }).then(() => {
-  console.log('Rodando na porta 3000')
-})
-
-
+export {server}

@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "enrollments_userid_courseid_index" ON "enrollments" USING btree ("userid","courseid");

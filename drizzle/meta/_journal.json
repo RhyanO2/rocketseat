@@ -15,6 +15,34 @@
       "when": 1764769698550,
       "tag": "0001_silent_monster_badoon",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1765031060320,
+      "tag": "0002_flat_vance_astro",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1765037201712,
+      "tag": "0003_moaning_dreadnoughts",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1765043775861,
+      "tag": "0004_smooth_maelstrom",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1765048449230,
+      "tag": "0005_flat_genesis",
+      "breakpoints": true
     }
   ]
 }
