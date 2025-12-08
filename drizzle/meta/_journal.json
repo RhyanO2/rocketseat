@@ -43,6 +43,20 @@
       "when": 1765048449230,
       "tag": "0005_flat_genesis",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1765211780510,
+      "tag": "0006_nosy_agent_zero",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1765221844830,
+      "tag": "0007_cuddly_amphibian",
+      "breakpoints": true
     }
   ]
 }
