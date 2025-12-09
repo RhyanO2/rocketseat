@@ -5,6 +5,7 @@ import {validatorCompiler,serializerCompiler,type ZodTypeProvider, jsonSchemaTra
 import { createCourseRoute } from './routes/createCourse.ts'
 import { getCourseByIDRoute } from './routes/getCoursesById.ts'
 import { getCoursesRoutes } from './routes/getCourses.ts'
+import { loginRoute } from './routes/login.ts'
 
 const server= fastify(
   {logger: {transport: {
@@ -42,6 +43,7 @@ server.setValidatorCompiler(validatorCompiler)
 server.register(createCourseRoute)
 server.register(getCourseByIDRoute)
 server.register(getCoursesRoutes)
+server.register(loginRoute)
 // const courses = [
 //   {id:'1' , title:'curso de node'},
 //   {id:'2' , title:'curso de node'},

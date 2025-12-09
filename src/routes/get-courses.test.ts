@@ -18,7 +18,7 @@ test('Get all courses',async () => {
   const course = await makeCourse(titleID)
   const courseid = await getCourse(course.id)
   console.log(course,user)
-  await makeEnrollment(user.id,courseid)
+  await makeEnrollment(user.user.id,courseid)
 
   const response = await request(server.server).get(`/courses?search=${titleID}`)
 

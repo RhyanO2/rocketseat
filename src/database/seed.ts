@@ -1,25 +1,27 @@
 import { db } from "./client.ts"
 import { courses, enrollments, users } from "./schema.ts"
+import  {hash} from 'argon2'
 import { fakerPT_BR as faker } from '@faker-js/faker'
 
 async function seed() {
+  const passwordHash = await hash('1234');
   const usersInsert = await db.insert(users).values([
     { 
       name: faker.person.fullName(),
       email: faker.internet.email(),
-      password: '',
+      password:  passwordHash,
       role: 'student', 
     },
     { 
       name: faker.person.fullName(),
       email: faker.internet.email(),
-      password: '',
+      password: passwordHash,
       role: 'student', 
     },
     { 
       name: faker.person.fullName(),
       email: faker.internet.email(),
-      password: '',
+      password: passwordHash,
       role: 'student', 
     },
   ]).returning()
@@ -32,7 +34,7 @@ async function seed() {
   await db.insert(enrollments).values([
     { courseid: coursesInsert[0].id, userid: usersInsert[0].id },
     { courseid: coursesInsert[0].id, userid: usersInsert[1].id },
-    { courseid: coursesInsert[1].id, userid: usersInsert[2].id },
+    { courseid: coursesInsert[1].id, userid: usersInsert[1].id },
   ])
 }
 
