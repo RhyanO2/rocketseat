@@ -8,20 +8,20 @@ type JWTPayload = {
 }
 
 export async function checkRequestJWT (request:FastifyRequest, reply: FastifyReply){
-  const token = request.headers.authorization
+  const token = request.headers.authorization;
 
   if(!token){
-    return reply.status(401).send()
+    return reply.status(401).send();
   }
   if(!process.env.JWT_SECRET){
-      throw new Error(`JWT_SECRET MUST BE SET.`)
+      throw new Error(`JWT_SECRET MUST BE SET.`);
   }
 
   try{
-    const payload = jwt.verify(token, process.env.JWT_SECRET) as JWTPayload
+    const payload = jwt.verify(token, process.env.JWT_SECRET) as JWTPayload;
 
-    request.user = payload
+    request.user = payload;
   }catch(err){
-    return reply.status(401).send()
+    return reply.status(401).send();
   }
 }
